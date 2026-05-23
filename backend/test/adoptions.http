@@ -1,0 +1,51 @@
+@host = http://localhost:3000
+@apiKey = supersecret123
+@petId = 1
+@adoptionId = 1
+
+### Public: create an adoption request
+POST {{host}}/adoptions
+Content-Type: application/json
+
+{
+  "petId": {{petId}},
+  "applicantName": "Test User",
+  "email": "test.user@example.com",
+  "phone": "617-555-1010",
+  "householdInfo": "Fenced yard, works from home",
+  "message": "We love this pet!"
+}
+
+### Admin: list adoption requests (all)
+GET {{host}}/adoptions
+x-api-key: {{apiKey}}
+
+### Admin: list adoption requests filtered by petId
+GET {{host}}/adoptions?petId={{petId}}
+x-api-key: {{apiKey}}
+
+### Admin: list adoption requests filtered by status
+GET {{host}}/adoptions?status=SUBMITTED
+x-api-key: {{apiKey}}
+
+### Admin: get one adoption request
+GET {{host}}/adoptions/{{adoptionId}}
+x-api-key: {{apiKey}}
+
+### Admin: approve a request
+PATCH {{host}}/adoptions/{{adoptionId}}/status
+x-api-key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "status": "APPROVED"
+}
+
+### Admin: reject a request
+PATCH {{host}}/adoptions/{{adoptionId}}/status
+x-api-key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "status": "REJECTED"
+}

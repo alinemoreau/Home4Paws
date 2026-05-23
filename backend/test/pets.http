@@ -1,0 +1,63 @@
+@host = http://localhost:3000
+@apiKey = supersecret123
+@petId = 1
+
+### List pets (public) — supports filters + pagination
+GET {{host}}/pets?species=DOG&status=ADOPTED&search=beagle&offset=0&limit=10
+
+### List pets (public) — no filters
+GET {{host}}/pets
+
+### Get one pet (public)
+GET {{host}}/pets/{{petId}}
+
+### Admin: get a pet with its adoption requests
+GET {{host}}/pets/admin/{{petId}}/with-adoptions
+x-api-key: {{apiKey}}
+
+### Admin: create a pet
+POST {{host}}/pets
+x-api-key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "name": "Mocha",
+  "species": "DOG",
+  "breed": "Mixed",
+  "age": 2,
+  "sex": "F",
+  "size": "MEDIUM",
+  "description": "Sweet and playful",
+  "photoUrl": "https://placehold.co/600x400?text=Mocha",
+  "status": "AVAILABLE"
+}
+
+### Admin: PUT (full replace) a pet
+PUT {{host}}/pets/{{petId}}
+x-api-key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "name": "Mocha (Updated)",
+  "species": "DOG",
+  "breed": "Shepherd Mix",
+  "age": 3,
+  "sex": "F",
+  "size": "LARGE",
+  "description": "Now older and wiser",
+  "photoUrl": "https://placehold.co/600x400?text=Mocha+v2",
+  "status": "PENDING"
+}
+
+### Admin: PATCH (partial update) a pet
+PATCH {{host}}/pets/{{petId}}
+x-api-key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "status": "ADOPTED"
+}
+
+### Admin: delete a pet
+DELETE {{host}}/pets/{{petId}}
+x-api-key: {{apiKey}}
